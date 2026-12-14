@@ -1,9 +1,9 @@
 import Link from "next/link"
-import { ArrowRight, BookOpen, HandHeart, Heart, Leaf, Sprout, Users } from "lucide-react"
+import { ArrowRight, BookOpen, HandHeart, Heart, Leaf, Megaphone, ShieldCheck, Sprout, Users } from "lucide-react"
 import { Container, Badge } from "@/components/ui/misc"
 import { Sprig, type BloomPalette } from "@/components/site/botanical"
 import { HeroArt, type HeroArtName } from "@/components/site/hero-art"
-import { PROGRAMME_STATUS_LABELS, type Programme, type ProgrammeStatus } from "@/lib/content"
+import { PILLARS, PROGRAMME_STATUS_LABELS, type Programme, type ProgrammeStatus } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 export type Accent = BloomPalette
@@ -219,5 +219,42 @@ export function FloatingPetals({ className }: { className?: string }) {
         />
       ))}
     </div>
+  )
+}
+
+const PILLAR_STYLE = {
+  protect: { icon: ShieldCheck, tile: "bg-lagoon-50 text-lagoon-700 ring-lagoon-100", bar: "from-lagoon-300 to-lagoon-500" },
+  educate: { icon: BookOpen, tile: "bg-gold-50 text-gold-700 ring-gold-100", bar: "from-gold-200 to-gold-400" },
+  advocate: { icon: Megaphone, tile: "bg-plum-50 text-plum-700 ring-plum-100", bar: "from-plum-300 to-plum-500" },
+  restore: { icon: Sprout, tile: "bg-sage-50 text-sage-700 ring-sage-100", bar: "from-sage-300 to-sage-500" },
+} as const
+
+/** The four brand pillars as numbered cards: Protect, Educate, Advocate, Restore. */
+export function PillarCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel
+  return (
+    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {PILLARS.map((p, i) => {
+        const style = PILLAR_STYLE[p.key]
+        const Icon = style.icon
+        return (
+          <li key={p.key}>
+            <article className="card-soft card-hover group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-7">
+              <span className={cn("absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r", style.bar)} aria-hidden="true" />
+              <div className="flex items-start justify-between">
+                <span className={cn("inline-flex h-12 w-12 items-center justify-center rounded-2xl ring-4", style.tile)}>
+                  <Icon className="icon-nudge h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="font-display text-3xl text-cream-400" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <H className="mt-6 text-[1.9rem] leading-none text-plum-900">{p.title}</H>
+              <p className="mt-3 leading-relaxed text-plum-700">{p.body}</p>
+            </article>
+          </li>
+        )
+      })}
+    </ol>
   )
 }

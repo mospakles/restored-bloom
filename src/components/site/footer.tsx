@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
-import { FOOTER_LINKS, SITE } from "@/lib/content"
+import { FOOTER_LINKS, PILLAR_LINE, SITE } from "@/lib/content"
 import type { SiteSettings } from "@/server/settings"
 import { Logo } from "@/components/site/header"
 import { Container } from "@/components/ui/misc"
@@ -44,6 +44,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm leading-relaxed text-plum-700">{SITE.tagline}</p>
+          <p className="mt-3 text-xs font-bold uppercase tracking-[0.22em] text-gold-600">{PILLAR_LINE}</p>
           <ul className="mt-6 space-y-2 text-sm text-plum-800">
             <li className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-lagoon-700" aria-hidden="true" />

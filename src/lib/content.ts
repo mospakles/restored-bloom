@@ -184,6 +184,32 @@ export const WHERE_WE_HELP = [
   { icon: "family", title: "Families & parents", body: "Parents' groups, PTAs and caregivers who want to protect the children in their care." },
 ] as const
 
+/** The four brand pillars. These recur across the site (home, about, footer, share image). */
+export const PILLARS = [
+  {
+    key: "protect",
+    title: "Protect",
+    body: "Prevent sexual abuse and promote safer environments for children and young adults.",
+  },
+  {
+    key: "educate",
+    title: "Educate",
+    body: "Provide age-appropriate education on body safety, puberty, boundaries and abuse prevention.",
+  },
+  {
+    key: "advocate",
+    title: "Advocate",
+    body: "Break the culture of silence, challenge stigma and promote child protection.",
+  },
+  {
+    key: "restore",
+    title: "Restore",
+    body: "Promote healing, dignity, hope and access to appropriate support for survivors.",
+  },
+] as const
+
+export const PILLAR_LINE = PILLARS.map((p) => p.title).join(" · ")
+
 export const VALUES = [
   { title: "Safety first", body: "Every decision begins with the wellbeing of children and young people." },
   { title: "Dignity", body: "Survivors are treated with respect, belief and compassion, never as stories to be told." },

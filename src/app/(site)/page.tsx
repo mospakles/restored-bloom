@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Building2, Church, House, LifeBuoy, School, Shiel
 import { buttonVariants } from "@/components/ui/button"
 import { Container, SectionHeading } from "@/components/ui/misc"
 import { BloomMark, Gathering, HeroBloom } from "@/components/site/botanical"
-import { CtaBand, FloatingPetals, HeroBackdrop, HeroCurve, ProgrammeCard, Steps } from "@/components/site/blocks"
+import { CtaBand, FloatingPetals, HeroBackdrop, HeroCurve, PillarCards, ProgrammeCard, Steps } from "@/components/site/blocks"
 import { FounderProfile } from "@/components/site/founder"
 import { NewsletterForm } from "@/components/forms/public-forms"
 import { OUTREACH_STEPS, PROGRAMMES } from "@/lib/content"
@@ -120,7 +120,7 @@ export default async function HomePage() {
         <div className="flex w-max motion-safe:animate-marquee hover:[animation-play-state:paused]" aria-hidden="true">
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0 items-center">
-              {["Safe spaces", "Prevention", "Hope", "Dignity", "Healing", "Courage", "Trusted adults", "Every child"].map((w, i) => (
+              {["Protect", "Educate", "Advocate", "Restore", "Protect", "Educate", "Advocate", "Restore"].map((w, i) => (
                 <li key={w} className="flex items-center">
                   <span
                     className={
@@ -137,9 +137,21 @@ export default async function HomePage() {
             </ul>
           ))}
         </div>
-        <p className="sr-only">Safe spaces, prevention, hope, dignity, healing, courage and trusted adults, for every child.</p>
+        <p className="sr-only">Protect, educate, advocate, restore.</p>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-cream-50 to-transparent" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-cream-50 to-transparent" aria-hidden="true" />
+      </section>
+
+      {/* ── Our four pillars ─────────────────────────────────────────────── */}
+      <section className="pb-4 pt-8 sm:pt-12">
+        <Container>
+          <SectionHeading eyebrow="What we do" title="Protect. Educate. Advocate. Restore.">
+            <p>Four commitments guide everything we do, from a classroom session to a conversation with a survivor.</p>
+          </SectionHeading>
+          <div className="mt-12">
+            <PillarCards />
+          </div>
+        </Container>
       </section>
 
       {/* ── Who we are ───────────────────────────────────────────────────── */}

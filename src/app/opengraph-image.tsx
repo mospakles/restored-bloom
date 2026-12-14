@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og"
-import { SITE } from "@/lib/content"
+import { PILLAR_LINE, SITE } from "@/lib/content"
 
 export const alt = `${SITE.name} | ${SITE.tagline}`
 export const size = { width: 1200, height: 630 }
@@ -38,12 +38,12 @@ export default function OpengraphImage() {
           color: "#341b31",
         }}
       >
-        <Petal x={940} y={60} r={20} color="#ecc6c7" />
-        <Petal x={1020} y={140} r={95} color="#dea3a8" />
-        <Petal x={930} y={200} r={160} color="#f6e1e0" />
-        <Petal x={860} y={110} r={-60} color="#cad6bc" />
-        <div style={{ fontSize: 34, color: "#823f4b", letterSpacing: 4, textTransform: "uppercase", display: "flex" }}>
-          Lagos, Nigeria
+        <Petal x={1000} y={40} r={20} color="#f3d39b" />
+        <Petal x={1080} y={150} r={95} color="#b2ccd2" />
+        <Petal x={1000} y={230} r={160} color="#f9ead0" />
+        <Petal x={960} y={120} r={-60} color="#cad6bc" />
+        <div style={{ fontSize: 30, color: "#a86f2c", letterSpacing: 6, textTransform: "uppercase", display: "flex" }}>
+          {PILLAR_LINE}
         </div>
         <div style={{ fontSize: 96, fontWeight: 700, marginTop: 16, display: "flex" }}>{SITE.name}</div>
         <div style={{ fontSize: 40, marginTop: 24, maxWidth: 820, lineHeight: 1.3, color: "#52304c", display: "flex" }}>

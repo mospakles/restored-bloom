@@ -4,7 +4,7 @@ import { connection } from "next/server"
 import { ShieldCheck, Handshake } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { Container, SectionHeading } from "@/components/ui/misc"
-import { PageHero } from "@/components/site/blocks"
+import { PageHero, PillarCards } from "@/components/site/blocks"
 import { FounderProfile } from "@/components/site/founder"
 import { BloomMark } from "@/components/site/botanical"
 import { SITE, VALUES } from "@/lib/content"
@@ -60,7 +60,7 @@ export default async function AboutPage() {
             </p>
           </div>
           <div className="rounded-[2rem] bg-plum-900 p-8 text-cream-50 sm:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-200">Vision</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-200">Vision</p>
             <p className="mt-4 font-display text-2xl leading-snug">
               Communities where every child is protected, every voice is heard, and every survivor can bloom again.
             </p>
@@ -69,6 +69,17 @@ export default async function AboutPage() {
       </section>
 
       <section className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading eyebrow="Our pillars" title="Protect. Educate. Advocate. Restore.">
+            <p>Our work rests on four pillars. Each one shapes how we plan, teach, speak up and support.</p>
+          </SectionHeading>
+          <div className="mt-12">
+            <PillarCards />
+          </div>
+        </Container>
+      </section>
+
+      <section className="pb-16 sm:pb-20">
         <Container>
           <SectionHeading eyebrow="Our values" title="What guides our work" />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
